@@ -19,6 +19,7 @@ I had worked on a large scale Mars Rover at UW Tacoma that could not be finished
        + [Node-RED Server](#node-red-server)
  - [Autonomous Rover Programs](#autonomous-rover)
    * [Obstacle Avoiding Rover](#obstacle-avoiding-rover)
+   * [Follow-Me Rover](#follow-me-rover)
 - [Youtube Playlist](#youtube-playlist)
 - [Future Plans](#future-plans)
 
@@ -138,6 +139,26 @@ The algorithm works as follows:
 
 The front sensors' responsibility is to detect objects that may be less than 30 cm from the rover. If there is a object, the left and right sensors will also report back if they see an objects less than 15 cm from the rover. If one side has a clearance of more than 15cm, the rover is instrcuted to rotate in the direction of the least amount of the obstructions. This is looped forever so that the rover can continue avoiding obstacles that it can detect.
 
+## Follow-Me Rover
+
+The next autonomous mode I added lets the rover follow a person around without needing to wear any marker or special clothing. This uses a USB camera pointed forward along with OpenCV to detect and track the person.
+
+The code for this part of the project is listed as "Follow_Me.py" --> https://github.com/karmsingh691/Ultra-Instinct-Rover-Project/blob/main/Follow_Me.py
+
+### How it works
+
+Rather than build or train a custom detection model, I used OpenCV's built-in HOG (Histogram of Oriented Gradients) person detector, which ships with the library and requires no extra model files. Each camera frame is scanned for people, and the largest detected bounding box (assumed to be the closest/most prominent person) is tracked.
+
+The rover then makes its decision in two steps:
+
+1. **Steering:** If the tracked person's horizontal position drifts away from the center of the frame beyond a small dead-zone, the rover rotates left or right to re-center them.
+2. **Following distance:** Once the person is centered, the front HC-SR04 ultrasonic sensor (the same one used for obstacle avoidance) is checked to decide whether to move forward or hold position, keeping a consistent gap behind the person.
+
+If no person has been detected for more than 1.5 seconds (e.g. they've walked out of frame), the rover stops rather than driving blind.
+
+This keeps the compute requirements light enough to run on the Raspberry Pi 4's CPU alone (no GPU or Coral accelerator needed), at the cost of being slower (roughly 1-2 fps) and less robust to occlusion than a trained ML detector — a tradeoff I'm fine with for now given the walking pace of the rover.
+
+Requires `opencv-python` (`pip install opencv-python`) in addition to the libraries already used elsewhere in the project.
 
 ## Youtube Playlist
 
