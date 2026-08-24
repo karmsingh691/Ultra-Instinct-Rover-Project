@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Rover Control</string>
+    <string name="connect">Connect</string>
+    <string name="status_disconnected">Not connected</string>
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_connected">Connected to %1$s</string>
+    <string name="forward">▲</string>
+    <string name="backward">▼</string>
+    <string name="left">◀</string>
+    <string name="right">▶</string>
+    <string name="stop">STOP</string>
+</resources>

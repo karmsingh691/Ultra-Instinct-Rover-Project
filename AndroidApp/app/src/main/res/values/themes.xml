@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.RoverControl" parent="Theme.MaterialComponents.DayNight.NoActionBar" />
+</resources>

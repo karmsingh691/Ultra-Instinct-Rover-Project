@@ -17,6 +17,7 @@ I had worked on a large scale Mars Rover at UW Tacoma that could not be finished
      * [Remote Control via Webservers](#remote-control-via-webservers)
        + [HTML Based Server](#html-based-server)
        + [Node-RED Server](#node-red-server)
+     * [Remote Control via Android App (Bluetooth)](#remote-control-via-android-app-bluetooth)
  - [Autonomous Rover Programs](#autonomous-rover)
    * [Obstacle Avoiding Rover](#obstacle-avoiding-rover)
    * [Follow-Me Rover](#follow-me-rover)
@@ -118,6 +119,46 @@ The rover itself can be controlled by setting up switches that direct the rover 
 <img width="1439" alt="Screen Shot 2021-04-09 at 3 00 01 PM" src="https://user-images.githubusercontent.com/55263663/114245057-869a0a00-9944-11eb-8112-adffffc06441.png">
 
 In future iterations, I will continue to add to the webserver with more functions and statistics that will be useful when the rover is fully autonomous.
+
+## Remote Control via Android App (Bluetooth)
+
+The fourth way to drive the rover is a custom Android app that talks to the Pi over Bluetooth Classic (RFCOMM/SPP), instead of relying on a shared WiFi network. This uses the Pi 4's built-in Bluetooth radio, the same one used for the PS4 controller.
+
+### Pi-side setup
+
+The rover side is "Bluetooth_Control.py", found here --> https://github.com/karmsingh691/Ultra-Instinct-Rover-Project/blob/main/Bluetooth_Control.py
+
+It requires PyBluez (`pip install pybluez`) and opens an RFCOMM server socket that listens for a single ASCII character per command (`F`/`B`/`L`/`R`/`S`) and maps it to the same `forward()`/`backward()`/`left_rotate()`/`right_rotate()`/`stop()` functions used by the obstacle avoidance program.
+
+Before the app can connect, the Pi and phone need to be paired once. From a terminal on the Pi:
+
+```
+bluetoothctl
+agent on
+default-agent
+pairable on
+discoverable on
+```
+
+Then pair from your phone's Bluetooth settings by selecting the Pi from the list of nearby devices.
+
+### Android App
+
+The app's source is in the "AndroidApp" folder --> https://github.com/karmsingh691/Ultra-Instinct-Rover-Project/tree/main/AndroidApp
+
+It's a standard Gradle-based Android Studio project (Kotlin). To build it:
+
+1. Open the `AndroidApp` folder as a project in Android Studio.
+2. Let Gradle sync (Android Studio will offer to generate the Gradle wrapper if it's missing).
+3. Build and install the app on your phone (Run ▶, or Build > Build APK).
+
+### Using the App
+
+Once the phone is paired with the Pi (see above) and `Bluetooth_Control.py` is running on the rover:
+
+1. Open the app and tap **Connect**.
+2. Select the rover from the list of paired devices.
+3. Once connected, the direction buttons light up. Forward/Backward/Left/Right are press-and-hold -- the rover moves while held and stops the instant you release, so it never keeps driving if the app loses focus. The center **STOP** button is a manual stop at any time.
 
 # Autonomous Rover 
 
