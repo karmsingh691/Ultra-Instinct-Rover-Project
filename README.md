@@ -146,11 +146,26 @@ Then pair from your phone's Bluetooth settings by selecting the Pi from the list
 
 The app's source is in the "AndroidApp" folder --> https://github.com/karmsingh691/Ultra-Instinct-Rover-Project/tree/main/AndroidApp
 
-It's a standard Gradle-based Android Studio project (Kotlin). To build it:
+It's a standard Gradle-based Android Studio project (Kotlin). There are two ways to get an installable APK:
+
+**Option 1: Prebuilt APK via GitHub Actions (no Android Studio needed)**
+
+Every push that touches `AndroidApp/` triggers the "Build Android APK" workflow (`.github/workflows/android-build.yml`), which builds a debug APK on GitHub's runners. Open the repo's **Actions** tab, pick the latest successful "Build Android APK" run, and download the `rover-control-debug-apk` artifact -- it unzips to `app-debug.apk`, ready to sideload.
+
+**Option 2: Build locally in Android Studio**
 
 1. Open the `AndroidApp` folder as a project in Android Studio.
-2. Let Gradle sync (Android Studio will offer to generate the Gradle wrapper if it's missing).
+2. Let Gradle sync.
 3. Build and install the app on your phone (Run ▶, or Build > Build APK).
+
+### Sideloading the APK
+
+Once you have `app-debug.apk` (from either option above) on your phone:
+
+1. On the phone, enable installing from the source you'll use (e.g. Settings > Apps > Special access > Install unknown apps > allow for your Files app or browser).
+2. Open the APK file on the phone and confirm the install.
+
+Alternatively, with the phone connected over USB and [ADB](https://developer.android.com/tools/adb) installed on your computer: enable Developer Options > USB debugging on the phone, then run `adb install app-debug.apk` from wherever the file downloaded.
 
 ### Using the App
 
